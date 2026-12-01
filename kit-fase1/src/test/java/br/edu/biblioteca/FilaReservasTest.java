@@ -91,4 +91,16 @@ class FilaReservasTest {
         assertThrows(IllegalStateException.class, () -> fila.reservar("Rui", tipo));
         assertEquals(5, fila.tamanho());
     }
+
+    @Test
+    void cancelaUsuarioPresente() {
+        fila.reservar("Ana", ALUNO);
+        fila.reservar("Bia", ALUNO);
+        fila.reservar("Caio", ALUNO);
+
+        assertTrue(fila.cancelar("Bia"));
+        assertEquals(2, fila.tamanho());
+        assertEquals(Optional.of("Ana"), fila.proximo());
+        assertEquals(Optional.of("Caio"), fila.proximo());
+    }
 }
