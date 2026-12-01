@@ -12,6 +12,9 @@ public class FilaReservas {
     private final LinkedList<String> professores = new LinkedList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("Informe o usuário.");
+        }
         if (tipo == TipoUsuario.VISITANTE) {
             throw new IllegalStateException("Visitante não pode reservar.");
         }
