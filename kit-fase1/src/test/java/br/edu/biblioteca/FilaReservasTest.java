@@ -80,4 +80,15 @@ class FilaReservasTest {
         fila.reservar("Eva", PROFESSOR);
         assertEquals(5, fila.tamanho());
     }
+
+    @ParameterizedTest
+    @EnumSource(TipoUsuario.class)
+    void rejeitaASextaReserva(TipoUsuario tipo) {
+        for (String usuario : List.of("Ana", "Bia", "Caio", "Davi", "Eva")) {
+            fila.reservar(usuario, ALUNO);
+        }
+
+        assertThrows(IllegalStateException.class, () -> fila.reservar("Rui", tipo));
+        assertEquals(5, fila.tamanho());
+    }
 }
