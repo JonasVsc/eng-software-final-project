@@ -103,4 +103,12 @@ class FilaReservasTest {
         assertEquals(Optional.of("Ana"), fila.proximo());
         assertEquals(Optional.of("Caio"), fila.proximo());
     }
+
+    @Test
+    void cancelarUsuarioAusenteDevolveFalse() {
+        fila.reservar("Ana", ALUNO);
+
+        assertFalse(fila.cancelar("Bia"));
+        assertEquals(Optional.of("Ana"), fila.proximo());
+    }
 }
