@@ -111,4 +111,9 @@ class FilaReservasTest {
         assertFalse(fila.cancelar("Bia"));
         assertEquals(Optional.of("Ana"), fila.proximo());
     }
+
+    @Test
+    void posicaoDeUsuarioAusente() {
+        assertEquals(0, fila.posicao("Ana"));
+    }
 }
