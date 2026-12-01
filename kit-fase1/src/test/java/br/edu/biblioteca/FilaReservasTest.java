@@ -1,0 +1,28 @@
+package br.edu.biblioteca;
+
+import static br.edu.biblioteca.TipoUsuario.ALUNO;
+import static br.edu.biblioteca.TipoUsuario.PROFESSOR;
+import static br.edu.biblioteca.TipoUsuario.VISITANTE;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
+
+class FilaReservasTest {
+
+    private final FilaReservas fila = new FilaReservas();
+
+    @Test
+    void filaNovaTemTamanhoZero() {
+        assertEquals(0, fila.tamanho());
+    }
+}
