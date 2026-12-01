@@ -32,6 +32,10 @@ public class FilaReservas {
         return professores.remove(usuario) || alunos.remove(usuario);
     }
 
+    public int posicao(String usuario) {
+        return 0;
+    }
+
     public int tamanho() {
         return professores.size() + alunos.size();
     }
