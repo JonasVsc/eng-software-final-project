@@ -13,6 +13,9 @@ public class FilaReservas {
         if (tipo == TipoUsuario.VISITANTE) {
             throw new IllegalStateException("Visitante não pode reservar.");
         }
+        if (professores.contains(usuario) || alunos.contains(usuario)) {
+            throw new IllegalStateException("Usuário já está na fila.");
+        }
         if (tipo == TipoUsuario.PROFESSOR) {
             professores.addLast(usuario);
         } else {
