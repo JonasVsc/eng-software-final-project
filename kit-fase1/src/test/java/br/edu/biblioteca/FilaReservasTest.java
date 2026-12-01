@@ -41,4 +41,16 @@ class FilaReservasTest {
         assertEquals(Optional.of("Ana"), fila.proximo());
         assertEquals(0, fila.tamanho());
     }
+
+    @Test
+    void professoresSaemAntesDosAlunos() {
+        fila.reservar("Bia", ALUNO);
+        fila.reservar("Rui", PROFESSOR);
+        fila.reservar("Ana", ALUNO);
+        fila.reservar("Eva", PROFESSOR);
+
+        for (String usuario : List.of("Rui", "Eva", "Bia", "Ana")) {
+            assertEquals(Optional.of(usuario), fila.proximo());
+        }
+    }
 }
