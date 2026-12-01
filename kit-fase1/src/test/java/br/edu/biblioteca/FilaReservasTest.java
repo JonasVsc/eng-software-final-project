@@ -149,4 +149,11 @@ class FilaReservasTest {
     void cancelarRejeitaUsuarioInvalido(String usuario) {
         assertThrows(IllegalArgumentException.class, () -> fila.cancelar(usuario));
     }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = "   ")
+    void posicaoRejeitaUsuarioInvalido(String usuario) {
+        assertThrows(IllegalArgumentException.class, () -> fila.posicao(usuario));
+    }
 }
