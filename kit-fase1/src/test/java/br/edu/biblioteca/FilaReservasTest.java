@@ -59,4 +59,14 @@ class FilaReservasTest {
         assertThrows(IllegalStateException.class, () -> fila.reservar("Leo", VISITANTE));
         assertEquals(0, fila.tamanho());
     }
+
+    @ParameterizedTest
+    @EnumSource(value = TipoUsuario.class, names = { "ALUNO", "PROFESSOR" })
+    void rejeitaUsuarioJaNaFila(TipoUsuario tipo) {
+        fila.reservar("Bia", ALUNO);
+
+        assertThrows(IllegalStateException.class, () -> fila.reservar("Bia", tipo));
+        assertEquals(1, fila.tamanho());
+        assertEquals(Optional.of("Bia"), fila.proximo());
+    }
 }
