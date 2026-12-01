@@ -116,4 +116,23 @@ class FilaReservasTest {
     void posicaoDeUsuarioAusente() {
         assertEquals(0, fila.posicao("Ana"));
     }
+
+    @Test
+    void posicaoAcompanhaAOrdemDaFila() {
+        fila.reservar("Ana", ALUNO);
+        fila.reservar("Bia", ALUNO);
+        fila.reservar("Rui", PROFESSOR);
+
+        assertEquals(1, fila.posicao("Rui"));
+        assertEquals(2, fila.posicao("Ana"));
+        assertEquals(3, fila.posicao("Bia"));
+
+        assertTrue(fila.cancelar("Ana"));
+        assertEquals(0, fila.posicao("Ana"));
+        assertEquals(2, fila.posicao("Bia"));
+
+        assertEquals(Optional.of("Rui"), fila.proximo());
+        assertEquals(0, fila.posicao("Rui"));
+        assertEquals(1, fila.posicao("Bia"));
+    }
 }
