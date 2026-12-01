@@ -10,6 +10,9 @@ public class FilaReservas {
     private final LinkedList<String> professores = new LinkedList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
+        if (tipo == TipoUsuario.VISITANTE) {
+            throw new IllegalStateException("Visitante não pode reservar.");
+        }
         if (tipo == TipoUsuario.PROFESSOR) {
             professores.addLast(usuario);
         } else {
