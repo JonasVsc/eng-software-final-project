@@ -30,4 +30,15 @@ class FilaReservasTest {
     void proximoEmFilaVazia() {
         assertEquals(Optional.empty(), fila.proximo());
     }
+
+    @Test
+    void alunosSaemNaOrdemDeChegada() {
+        fila.reservar("Bia", ALUNO);
+        fila.reservar("Ana", ALUNO);
+
+        assertEquals(Optional.of("Bia"), fila.proximo());
+        assertEquals(1, fila.tamanho());
+        assertEquals(Optional.of("Ana"), fila.proximo());
+        assertEquals(0, fila.tamanho());
+    }
 }
