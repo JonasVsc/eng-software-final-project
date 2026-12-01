@@ -135,4 +135,11 @@ class FilaReservasTest {
         assertEquals(0, fila.posicao("Rui"));
         assertEquals(1, fila.posicao("Bia"));
     }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = "   ")
+    void reservarRejeitaUsuarioInvalido(String usuario) {
+        assertThrows(IllegalArgumentException.class, () -> fila.reservar(usuario, ALUNO));
+    }
 }
