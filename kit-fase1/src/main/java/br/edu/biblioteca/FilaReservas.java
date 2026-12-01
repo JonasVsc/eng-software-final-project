@@ -34,6 +34,7 @@ public class FilaReservas {
     }
 
     public int posicao(String usuario) {
+        validarUsuario(usuario);
         int indiceProfessor = professores.indexOf(usuario);
         if (indiceProfessor >= 0) {
             return indiceProfessor + 1;
