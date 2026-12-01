@@ -25,4 +25,9 @@ class FilaReservasTest {
     void filaNovaTemTamanhoZero() {
         assertEquals(0, fila.tamanho());
     }
+
+    @Test
+    void proximoEmFilaVazia() {
+        assertEquals(Optional.empty(), fila.proximo());
+    }
 }
