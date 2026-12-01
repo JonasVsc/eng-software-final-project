@@ -12,6 +12,9 @@ public class FilaReservas {
 
     public void reservar(String usuario, TipoUsuario tipo) {
         validarUsuario(usuario);
+        if (tipo == null) {
+            throw new IllegalArgumentException("Informe o tipo de usuário.");
+        }
         if (tipo == TipoUsuario.VISITANTE) {
             throw new IllegalStateException("Visitante não pode reservar.");
         }
