@@ -156,4 +156,9 @@ class FilaReservasTest {
     void posicaoRejeitaUsuarioInvalido(String usuario) {
         assertThrows(IllegalArgumentException.class, () -> fila.posicao(usuario));
     }
+
+    @Test
+    void reservarRejeitaTipoNulo() {
+        assertThrows(IllegalArgumentException.class, () -> fila.reservar("Ana", null));
+    }
 }
