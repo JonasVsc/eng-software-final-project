@@ -8,13 +8,10 @@ public class FilaReservas {
     private static final int CAPACIDADE = 5;
 
     private final LinkedList<String> alunos = new LinkedList<>();
-
     private final LinkedList<String> professores = new LinkedList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
-        if (usuario == null || usuario.isBlank()) {
-            throw new IllegalArgumentException("Informe o usuário.");
-        }
+        validarUsuario(usuario);
         if (tipo == TipoUsuario.VISITANTE) {
             throw new IllegalStateException("Visitante não pode reservar.");
         }
@@ -32,9 +29,7 @@ public class FilaReservas {
     }
 
     public boolean cancelar(String usuario) {
-        if (usuario == null || usuario.isBlank()) {
-            throw new IllegalArgumentException("Informe o usuário.");
-        }
+        validarUsuario(usuario);
         return professores.remove(usuario) || alunos.remove(usuario);
     }
 
@@ -45,6 +40,12 @@ public class FilaReservas {
         }
         int indiceAluno = alunos.indexOf(usuario);
         return indiceAluno < 0 ? 0 : professores.size() + indiceAluno + 1;
+    }
+
+    private static void validarUsuario(String usuario) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("Informe o usuário.");
+        }
     }
 
     public int tamanho() {
