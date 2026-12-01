@@ -5,6 +5,8 @@ import java.util.Optional;
 
 public class FilaReservas {
 
+    private static final int CAPACIDADE = 5;
+
     private final LinkedList<String> alunos = new LinkedList<>();
 
     private final LinkedList<String> professores = new LinkedList<>();
@@ -15,6 +17,9 @@ public class FilaReservas {
         }
         if (professores.contains(usuario) || alunos.contains(usuario)) {
             throw new IllegalStateException("Usuário já está na fila.");
+        }
+        if (tamanho() >= CAPACIDADE) {
+            throw new IllegalStateException("Fila de reservas cheia.");
         }
         if (tipo == TipoUsuario.PROFESSOR) {
             professores.addLast(usuario);
