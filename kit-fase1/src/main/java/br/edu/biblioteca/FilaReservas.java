@@ -33,7 +33,12 @@ public class FilaReservas {
     }
 
     public int posicao(String usuario) {
-        return 0;
+        int indiceProfessor = professores.indexOf(usuario);
+        if (indiceProfessor >= 0) {
+            return indiceProfessor + 1;
+        }
+        int indiceAluno = alunos.indexOf(usuario);
+        return indiceAluno < 0 ? 0 : professores.size() + indiceAluno + 1;
     }
 
     public int tamanho() {
