@@ -7,15 +7,21 @@ public class FilaReservas {
 
     private final LinkedList<String> alunos = new LinkedList<>();
 
+    private final LinkedList<String> professores = new LinkedList<>();
+
     public void reservar(String usuario, TipoUsuario tipo) {
-        alunos.addLast(usuario);
+        if (tipo == TipoUsuario.PROFESSOR) {
+            professores.addLast(usuario);
+        } else {
+            alunos.addLast(usuario);
+        }
     }
 
     public int tamanho() {
-        return alunos.size();
+        return professores.size() + alunos.size();
     }
 
     public Optional<String> proximo() {
-        return Optional.ofNullable(alunos.pollFirst());
+        return Optional.ofNullable(professores.isEmpty() ? alunos.pollFirst() : professores.pollFirst());
     }
 }
