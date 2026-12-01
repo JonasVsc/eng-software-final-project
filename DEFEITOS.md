@@ -132,3 +132,17 @@ Cada linha registra uma invocação que falhou. Quando o Surefire informou que a
 | `PROFESSOR, [33, 32, 4]` | `9900` | `5200` | CE05 · soma de `9900` antes do teto | `somaMultasRespeitandoOTeto[26]` |
 | `PROFESSOR, [33, 33]` | `10000` | `5200` | CE06 · soma de `10000` antes do teto | `somaMultasRespeitandoOTeto[27]` |
 | `PROFESSOR, [33, 33, 4]` | `10000` | `5400` | CE07 · soma de `10100` antes do teto | `somaMultasRespeitandoOTeto[28]` |
+
+
+# Registro de defeitos da fase 2
+
+A suíte executou 165 casos, com 71 falhas de asserção. As 70 falhas da fase 1 se repetiram. Um dos dois casos acrescentados na fase 2 revelou o defeito abaixo.
+
+| Método | Entrada em ordem de chamada | Esperado | Obtido | Caso JUnit |
+| --- | --- | ---: | ---: | --- |
+| `multaTotalCentavos` | `ALUNO, [0, 30, 30, 1]` | 10000 centavos | 5000 centavos | `somaMultasRespeitandoOTeto[10]` |
+
+As multas individuais somam 0 + 5000 + 5000 + 100 = 10100 centavos. O Anexo A limita o total a 10000 centavos. Ao ultrapassar esse valor, o método atribui ao total a constante do teto **individual**, de 5000 centavos. O primeiro elemento da lista tem multa zero para que o laço chegue a 10100 mesmo começando no índice 1. Assim, o teste isola o erro na aplicação do teto total. [Caso de teste](kit-fase1/src/test/java/br/edu/biblioteca/MultaTotalCentavosTest.java) · [Implementação](kit-fase1/src/main/java/br/edu/biblioteca/RegrasBiblioteca.java)
+
+O segundo teste da fase 2, `impedeEmprestimoComMultaNoLimiteEAtraso`, passou. Para `podeEmprestar(ALUNO, 0, 1000, true)`, o resultado esperado e o obtido foram `false`: a multa de R$ 10,00 está no limite permitido, mas o atraso impede o empréstimo. Esse caso cobriu o último ramo pendente em `RegrasBiblioteca`. [Caso de teste](kit-fase1/src/test/java/br/edu/biblioteca/PodeEmprestarTest.java)
+

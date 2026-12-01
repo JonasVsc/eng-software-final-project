@@ -6,6 +6,13 @@ A suíte da fase 1 cobriu 181 de 183 instruções (98,9%) e 38 de 40 ramos (95%)
 
 ![alt text](imgs/testes-cobertura-antes.png)
 
+## Cobertura depois
+
+- Em `multaTotalCentavos`, a lista `[0, 30, 30, 1]` para um aluno gera 10100 centavos antes da aplicação do teto. O teste percorre o ramo que reduz o total a 10000 centavos.
+- Em `podeEmprestar`, um aluno com zero empréstimos ativos, multa de 1000 centavos e um atraso deve receber `false` por causa do atraso. Na expressão do código, a comparação `1000 < 1000` é falsa, então o Java avalia `!possuiAtraso`, que também é falso. Esse era o último ramo pendente. O caso está em [PodeEmprestarTest.java](kit-fase1/src/test/java/br/edu/biblioteca/PodeEmprestarTest.java), no teste `impedeEmprestimoComMultaNoLimiteEAtraso`.
+
+![alt text](imgs/testes-corbetura-depois.png)
+
 ## Grafos de fluxo e caminhos independentes
 
 ### 1. Multa de um empréstimo — `multaCentavos`

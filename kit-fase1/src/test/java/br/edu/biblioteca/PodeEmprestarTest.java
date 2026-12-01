@@ -60,6 +60,11 @@ class PodeEmprestarTest {
         assertFalse(regras.podeEmprestar(tipo, 0, 0, true));
     }
 
+    @Test
+    void impedeEmprestimoComMultaNoLimiteEAtraso() {
+        assertFalse(regras.podeEmprestar(TipoUsuario.ALUNO, 0, 1000, true));
+    }
+
     @ParameterizedTest
     @EnumSource(TipoUsuario.class)
     void rejeitaEmprestimosAtivosNegativos(TipoUsuario tipo) {

@@ -36,6 +36,7 @@ class MultaTotalCentavosTest {
                 arguments(ALUNO, new int[] {30, 29, 1}, 9900),
                 arguments(ALUNO, new int[] {30, 30}, 10000),
                 arguments(ALUNO, new int[] {30, 30, 1}, 10000),
+                arguments(ALUNO, new int[] {0, 30, 30, 1}, 10000),
                 arguments(VISITANTE, new int[0], 0),
                 arguments(VISITANTE, new int[] {0, 0}, 0),
                 arguments(VISITANTE, new int[] {1}, 100),
