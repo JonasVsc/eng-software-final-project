@@ -32,6 +32,9 @@ public class FilaReservas {
     }
 
     public boolean cancelar(String usuario) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("Informe o usuário.");
+        }
         return professores.remove(usuario) || alunos.remove(usuario);
     }
 
